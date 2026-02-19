@@ -1,5 +1,7 @@
 package fa.dfa;
-import fa.FAInterface;
+
+import fa.State;
+// import fa.FAInterface;
 import java.util.*;
 
 /**
@@ -39,13 +41,13 @@ public class DFA implements DFAInterface {
     }
 
     @Override
-    public boolean addSigma(char symbol) {
-        return sigma.add(symbol);
+    public void addSigma(char symbol) {
+        sigma.add(symbol);
     }
 
     @Override
     public boolean setStart(String name) {
-        DFAState s = getState(name);
+        DFAState s = (DFAState) getState(name);
         if (s == null)
             return false;
 
@@ -55,7 +57,7 @@ public class DFA implements DFAInterface {
 
     @Override
     public boolean setFinal(String name) {
-        DFAState s = getState(name);
+        DFAState s = (DFAState) getState(name);
         if (s == null)
             return false;
 
@@ -65,8 +67,9 @@ public class DFA implements DFAInterface {
 
     @Override
     public boolean addTransition(String from, String to, char symbol) {
-        DFAState fromState = getState(from);
-        DFAState toState = getState(to);
+
+        DFAState fromState = (DFAState) getState(from);
+        DFAState toState = (DFAState) getState(to);
 
         if (fromState == null || toState == null)
             return false;
@@ -149,6 +152,27 @@ public class DFA implements DFAInterface {
         }
 
         return newDFA;
+    }
+
+    @Override
+    public Set<Character> getSigma() {
+        return sigma;
+    }
+
+    @Override
+    public boolean isFinal(String name) {
+        DFAState s = (DFAState) getState(name);
+        if (s == null)
+            return false;
+        return finalStates.contains(s);
+    }
+
+    @Override
+    public boolean isStart(String name) {
+        DFAState s = (DFAState) getState(name);
+        if (s == null)
+            return false;
+        return s.equals(startState);
     }
 
     @Override
